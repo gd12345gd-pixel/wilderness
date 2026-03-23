@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c0b35w8r2s8io"]
+
+[ext_resource type="Script" uid="uid://cgi2s305m83en" path="res://scripts/player.gd" id="1_2fawh"]
+[ext_resource type="Script" uid="uid://cnwjsbktm2ijt" path="res://scripts/stats.gd" id="2_qw8x1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7my0s"]
+radius = 11.0
+
+[node name="Player" type="CharacterBody2D" unique_id=296635996]
+script = ExtResource("1_2fawh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=424958492]
+shape = SubResource("CircleShape2D_7my0s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=167198768]
+position = Vector2(121, 144)
+
+[node name="Stats" type="Node" parent="." unique_id=948268582]
+script = ExtResource("2_qw8x1")

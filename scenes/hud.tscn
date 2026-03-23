@@ -1,0 +1,194 @@
+[gd_scene load_steps=8 format=3 uid="uid://bljo4oqngaw4n"]
+
+[ext_resource type="Script" path="res://scripts/ui_hud.gd" id="1_7td81"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bg"]
+bg_color = Color(0, 0, 0, 0.62)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.12, 0.12, 0.12, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill_hp"]
+bg_color = Color(0.86, 0.24, 0.24, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill_hunger"]
+bg_color = Color(0.93, 0.75, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill_sanity"]
+bg_color = Color(0.34, 0.60, 0.95, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bar_bg"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_7td81")
+
+[node name="StatusPanel" type="Panel" parent="."]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 200.0
+scale = Vector2(1, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bg")
+
+[node name="StatusMargin" type="MarginContainer" parent="StatusPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+
+[node name="StatusVBox" type="VBoxContainer" parent="StatusPanel/StatusMargin"]
+theme_override_constants/separation = 6
+
+[node name="TimeLabel" type="Label" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+text = "DAY 1 08:00"
+theme_override_font_sizes/font_size = 18
+
+[node name="HpLabel" type="Label" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+text = "HP 生命 100 / 100"
+modulate = Color(1, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="HpBar" type="ProgressBar" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+custom_minimum_size = Vector2(0, 8)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxEmpty_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill_hp")
+
+[node name="HungerLabel" type="Label" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+text = "FOOD 饥饿 100 / 100"
+modulate = Color(1, 0.93, 0.7, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="HungerBar" type="ProgressBar" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+custom_minimum_size = Vector2(0, 8)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxEmpty_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill_hunger")
+
+[node name="SanityLabel" type="Label" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+text = "SAN 精神 100 / 100"
+modulate = Color(0.78, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="SanityBar" type="ProgressBar" parent="StatusPanel/StatusMargin/StatusVBox" unique_name_in_owner="true"]
+custom_minimum_size = Vector2(0, 8)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+theme_override_styles/background = SubResource("StyleBoxEmpty_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill_sanity")
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = -12.0
+
+[node name="VBox" type="VBoxContainer" parent="RootMargin"]
+theme_override_constants/separation = 10
+
+[node name="TopPanel" type="PanelContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 140)
+
+[node name="TopPadding" type="MarginContainer" parent="RootMargin/VBox/TopPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="TopVBox" type="VBoxContainer" parent="RootMargin/VBox/TopPanel/TopPadding"]
+theme_override_constants/separation = 8
+
+[node name="TipLabel" type="Label" parent="RootMargin/VBox" unique_name_in_owner="true"]
+text = "提示信息"
+modulate = Color(1, 1, 1, 0)
+
+[node name="InventoryPanel" type="PanelContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 240)
+
+[node name="InvPadding" type="MarginContainer" parent="RootMargin/VBox/InventoryPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="InventoryGrid" type="GridContainer" parent="RootMargin/VBox/InventoryPanel/InvPadding" unique_name_in_owner="true"]
+columns = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="CraftPanel" type="PanelContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 110)
+
+[node name="CraftPadding" type="MarginContainer" parent="RootMargin/VBox/CraftPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="CraftRow" type="HBoxContainer" parent="RootMargin/VBox/CraftPanel/CraftPadding"]
+theme_override_constants/separation = 8
+
+[node name="CraftRopeBtn" type="Button" parent="RootMargin/VBox/CraftPanel/CraftPadding/CraftRow" unique_name_in_owner="true"]
+text = "制作绳子 (纤维x3)"
+
+[node name="CraftTorchBtn" type="Button" parent="RootMargin/VBox/CraftPanel/CraftPadding/CraftRow" unique_name_in_owner="true"]
+text = "制作火把 (木材x2+绳子x1)"
+
+[node name="CraftAxeBtn" type="Button" parent="RootMargin/VBox/CraftPanel/CraftPadding/CraftRow" unique_name_in_owner="true"]
+text = "制作斧头 (木材x3+绳子x1)"
+
+[node name="CraftCampfireBtn" type="Button" parent="RootMargin/VBox/CraftPanel/CraftPadding/CraftRow" unique_name_in_owner="true"]
+text = "制作营火 (木材x4+火把x1)"
+
+[node name="EatFiberBtn" type="Button" parent="RootMargin/VBox/CraftPanel/CraftPadding/CraftRow" unique_name_in_owner="true"]
+text = "咀嚼纤维 (+5饥饿)"
+
+[node name="HotbarPanel" type="PanelContainer" parent="RootMargin/VBox"]
+custom_minimum_size = Vector2(0, 64)
+
+[node name="HotbarPadding" type="MarginContainer" parent="RootMargin/VBox/HotbarPanel"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="HotbarGrid" type="GridContainer" parent="RootMargin/VBox/HotbarPanel/HotbarPadding" unique_name_in_owner="true"]
+columns = 8
+theme_override_constants/h_separation = 6

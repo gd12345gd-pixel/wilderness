@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dh5v2sq0srnqy"]
+
+[ext_resource type="PackedScene" uid="uid://c0b35w8r2s8io" path="res://scenes/player.tscn" id="1_gp0l2"]
+[ext_resource type="Script" uid="uid://chsgjjecn2g74" path="res://scripts/main.gd" id="2_tj72f"]
+[ext_resource type="PackedScene" uid="uid://bljo4oqngaw4n" path="res://scenes/hud.tscn" id="3_gi650"]
+
+[node name="Main" type="Node2D" unique_id=909160575]
+script = ExtResource("2_tj72f")
+
+[node name="Ground" type="ColorRect" parent="." unique_id=381459761]
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 1400.0
+offset_bottom = 1000.0
+scale = Vector2(-1.6255567, 43.096107)
+color = Color(0.92, 0.93, 0.9, 1)
+
+[node name="DayNightModulate" type="CanvasModulate" parent="." unique_id=1826110011]
+
+[node name="WorldItems" type="Node2D" parent="." unique_id=1995264856]
+
+[node name="Player" parent="." unique_id=2076841488 instance=ExtResource("1_gp0l2")]
+position = Vector2(420, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1174321428]
+zoom = Vector2(1.15, 1.15)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="HUD" parent="." unique_id=1107679422 instance=ExtResource("3_gi650")]
